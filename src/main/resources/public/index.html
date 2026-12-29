@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Mentor — Technical Interview Preparation Trainer</title>
+    <meta name="description" content="Master technical interviews with curated Q&A banks, timed mock interviews, automated rubric feedback, and readiness analytics.">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+    <div id="authScreen" class="auth-shell">
+        <section class="auth-hero">
+            <div class="auth-brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+                        <path d="M3 17l9 5 9-5"/>
+                        <path d="M3 12l9 5 9-5"/>
+                    </svg>
+                </span>
+                <div>
+                    <div class="brand-title">Interview Mentor</div>
+                    <div class="brand-sub">Technical Interview Preparation Trainer</div>
+                </div>
+            </div>
+
+            <div class="hero-copy">
+                <span class="hero-badge">Java 21 &bull; MySQL &bull; Smart Rubric Engine</span>
+                <h1>Walk into every technical interview with calm, structured confidence.</h1>
+                <p>Practice curated engineering questions, run timed mock interviews graded instantly against key technical concepts, and track your readiness across every core CS track.</p>
+            </div>
+
+            <div class="hero-features">
+                <div class="hero-feat">
+                    <div class="feat-icon">48+</div>
+                    <div>
+                        <strong>Curated Q&amp;A Tracks</strong>
+                        <span>DSA, Java &amp; OOP, SQL, System Design, Web &amp; APIs, OS &amp; Networking</span>
+                    </div>
+                </div>
+                <div class="hero-feat">
+                    <div class="feat-icon">AI*</div>
+                    <div>
+                        <strong>Instant Rubric Evaluation</strong>
+                        <span>Java-powered concept coverage, structure scoring &amp; model comparisons</span>
+                    </div>
+                </div>
+                <div class="hero-feat">
+                    <div class="feat-icon">94%</div>
+                    <div>
+                        <strong>Readiness &amp; Trend Analytics</strong>
+                        <span>Streaks, weak-topic radar, score history, bookmarks &amp; CSV export</span>
+                    </div>
+                </div>
+            </div>
+            <p class="hero-footnote">*Deterministic Java rubric engine runs 100% locally — no external API keys required.</p>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+                    <button class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create Account</button>
+                </div>
+
+                <div id="authError" class="alert alert-error hidden" role="alert"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="auth-form" autocomplete="on">
+                    <div class="auth-heading">
+                        <h2>Welcome back</h2>
+                        <p>Continue your interview preparation streak.</p>
+                    </div>
+                    <label class="field">
+                        <span>Email address</span>
+                        <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password" autocomplete="current-password">
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Sign In to Workspace</button>
+
+                    <div class="demo-callout">
+                        <div>
+                            <strong>Try the pre-loaded demo student</strong>
+                            <span class="mono">alex@interviewmentor.dev &bull; Password123!</span>
+                        </div>
+                        <button type="button" class="btn btn-soft btn-sm" id="fillDemoBtn">Fill Demo</button>
+                    </div>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="auth-form hidden" autocomplete="on">
+                    <div class="auth-heading">
+                        <h2>Create student account</h2>
+                        <p>Start fresh with your own progress, notes, and mock scores.</p>
+                    </div>
+                    <label class="field">
+                        <span>Full name</span>
+                        <input type="text" id="regName" required minlength="2" placeholder="e.g., Priya Nair" autocomplete="name">
+                    </label>
+                    <label class="field">
+                        <span>Email address</span>
+                        <input type="email" id="regEmail" required placeholder="priya@example.com" autocomplete="email">
+                    </label>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Target role</span>
+                            <input type="text" id="regRole" value="Software Engineer" placeholder="Backend Engineer">
+                        </label>
+                        <label class="field">
+                            <span>Level</span>
+                            <select id="regLevel">
+                                <option value="Student / Fresher">Student / Fresher</option>
+                                <option value="Junior" selected>Junior (0–2 yrs)</option>
+                                <option value="Mid-Level">Mid-Level (2–5 yrs)</option>
+                                <option value="Senior">Senior (5+ yrs)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>Password <small>(min 8 characters)</small></span>
+                        <input type="password" id="regPassword" required minlength="8" placeholder="Create a strong password" autocomplete="new-password">
+                        <div class="strength-bar" aria-hidden="true"><span id="strengthFill"></span></div>
+                        <small id="strengthLabel" class="muted"></small>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">Create Free Account</button>
+                </form>
+
+                <div class="auth-db-footer">
+                    <span class="status-dot" id="authDbDot"></span>
+                    <span id="authDbStatus">Connecting to Java backend...</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <div id="appScreen" class="app-shell hidden">
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <span class="brand-mark sm" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+                            <path d="M3 17l9 5 9-5"/>
+                            <path d="M3 12l9 5 9-5"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <div class="brand-title">Interview Mentor</div>
+                        <div class="brand-sub">Prep Trainer</div>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">&times;</button>
+            </div>
+
+            <nav class="nav-list" aria-label="Main navigation">
+                <button class="nav-item active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="questions">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/>
+                    </svg>
+                    <span>Question Bank</span>
+                    <span class="nav-pill" id="navQuestionCount">48</span>
+                </button>
+                <button class="nav-item" data-view="mock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
+                    </svg>
+                    <span>Mock Interview</span>
+                </button>
+                <button class="nav-item" data-view="progress">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Progress</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-goal-card">
+                <div class="goal-head">
+                    <span>Daily Goal</span>
+                    <strong id="sidebarGoalText">0 / 3</strong>
+                </div>
+                <div class="progress-track dark">
+                    <div class="progress-fill accent" id="sidebarGoalFill" style="width:0%"></div>
+                </div>
+                <small id="sidebarStreakText">Start a streak today</small>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-mini" id="openProfileFromSidebar" role="button" tabindex="0" title="Edit profile">
+                    <div class="avatar" id="userAvatar">A</div>
+                    <div class="user-meta">
+                        <strong id="sidebarUserName">Student</strong>
+                        <span id="sidebarUserRole">Software Engineer</span>
+                    </div>
+                </div>
+                <div class="sidebar-actions">
+                    <button class="btn-ghost-light" id="openProfileBtn" title="Settings">Settings</button>
+                    <button class="btn-ghost-light danger" id="logoutBtn" title="Sign out">Sign Out</button>
+                </div>
+            </div>
+        </aside>
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <p id="pageSubtitle">Track your preparation progress and plan today's session.</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="db-badge" id="topbarDbBadge" title="Active storage engine">
+                        <span class="status-dot"></span>
+                        <span id="topbarDbText">Local Store</span>
+                    </span>
+                    <button class="icon-btn" id="themeToggleBtn" title="Toggle dark mode" aria-label="Toggle theme">
+                        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                        <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="quickMockBtn">Start Mock</button>
+                </div>
+            </header>
+
+            <div class="content-wrap">
+                <!-- VIEW 1: DASHBOARD -->
+                <section id="view-dashboard" class="view active"></section>
+
+                <!-- VIEW 2: QUESTION BANK -->
+                <section id="view-questions" class="view"></section>
+
+                <!-- VIEW 3: MOCK INTERVIEW -->
+                <section id="view-mock" class="view"></section>
+
+                <!-- VIEW 4: PROGRESS TRACKING -->
+                <section id="view-progress" class="view"></section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== PROFILE / SETTINGS MODAL ==================== -->
+    <div id="profileModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="profileModalTitle">Profile &amp; Study Settings</h2>
+                <button class="icon-btn" id="closeProfileModal" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="profileForm" class="modal-body">
+                <label class="field">
+                    <span>Full name</span>
+                    <input type="text" id="profName" required minlength="2">
+                </label>
+                <label class="field">
+                    <span>Target role</span>
+                    <input type="text" id="profRole" required>
+                </label>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Experience level</span>
+                        <select id="profLevel">
+                            <option value="Student / Fresher">Student / Fresher</option>
+                            <option value="Junior">Junior</option>
+                            <option value="Mid-Level">Mid-Level</option>
+                            <option value="Senior">Senior</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Daily goal (activities/day)</span>
+                        <input type="number" id="profGoal" min="1" max="20" required>
+                    </label>
+                </div>
+                <div class="info-box" id="profileDbInfo"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelProfileModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MOCK REPORT MODAL ==================== -->
+    <div id="reportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <div class="modal-card wide">
+            <div class="modal-header">
+                <h2 id="reportModalTitle">Mock Interview Scorecard</h2>
+                <button class="icon-btn" id="closeReportModal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="reportModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
